@@ -21,13 +21,14 @@ sha2 = "0.11"
 getrandom = "0.4"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-cpal = "0.18"
 eframe = "0.38.1"
+cpal = "0.18"
 rfd = "0.18.0"
 trash = "5"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-eframe = "0.38.1"
+# Not wgpu: its WebGL drawing fails in Safari on iPhones. This is also smaller.
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "web_screen_reader"] }
 getrandom = { version = "0.4", features = ["wasm_js"] }
 js-sys = "0.3"
 wasm-bindgen = "0.2"
