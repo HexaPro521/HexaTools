@@ -1,0 +1,56 @@
+[package]
+name = "hexatools"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+description = "HexaTools - many small helpers in one app"
+
+[dependencies]
+hexa-ui = { path = "vendor/hexa-ui" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "wasmbind"] }
+chrono-tz = "0.10"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "gif", "ico"] }
+md-5 = "0.11"
+qrcodegen = "1.8"
+regex = "1"
+rqrr = { version = "0.11", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.11"
+sha2 = "0.11"
+getrandom = "0.4"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+cpal = "0.18"
+eframe = "0.38.1"
+rfd = "0.18.0"
+trash = "5"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+eframe = "0.38.1"
+getrandom = { version = "0.4", features = ["wasm_js"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["console", "Document", "Element", "HtmlCanvasElement", "Window"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = { version = "0.30.13", default-features = false }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["wgpu", "eframe"] }
+
+[build-dependencies]
+winresource = "0.1.34"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# Dependencies are compiled once, so light optimisation pays off in test runs.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
