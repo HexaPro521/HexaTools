@@ -1,5 +1,5 @@
 use super::*;
-use crate::logic::{chance, codes, qr};
+use crate::logic::{bars::{self, Bars}, chance, codes, qr};
 
 pub struct Make {
     kind: u8,
@@ -296,6 +296,51 @@ impl Tool for Uuids {
         }
         if ui.button("Copy all").clicked() {
             cx.copy(ui.ctx(), self.0.join("\n"));
+        }
+    }
+}
+
+pub struct Barcode(bars::Kind, String);
+impl Default for Barcode {
+    fn default() -> Self {
+        Barcode(bars::Kind::Code128, "HEXA-2026".into())
+    }
+}
+impl Tool for Barcode {
+    fn show(&mut self, ui: &mut Ui, cx: &mut Cx) {
+        choice(ui, &mut self.0, &[(bars::Kind::Code128, "Any text"), (bars::Kind::Ean, "Goods and books")]);
+        let hint = if self.0 == bars::Kind::Ean { "12 or 13 digits" } else { "Letters, digits and signs" };
+        ui.add(egui::TextEdit::singleline(&mut self.1).hint_text(hint).desired_width(ui.available_width().min(360.0))).named("What the barcode says");
+        ui.add_space(8.0);
+        let b = match bars::make(self.0, &self.1) {
+            Ok(b) => b,
+            Err(e) => return problem(ui, &e),
+        };
+        let w = ui.available_width().min(420.0);
+        let (resp, p) = ui.allocate_painter(vec2(w, 130.0), egui::Sense::hover());
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, "The barcode"));
+        let r = resp.rect;
+        p.rect_filled(r, 4.0, egui::Color32::WHITE);
+        let one = r.width() / b.wide() as f32;
+        // Bars side by side are one, or thin lines would show between them.
+        let mut at = 0;
+        while at < b.dark.len() {
+            let n = b.dark[at..].iter().take_while(|d| **d == b.dark[at]).count();
+            if b.dark[at] {
+                let x = r.left() + (Bars::EDGE + at) as f32 * one;
+                p.rect_filled(egui::Rect::from_min_max(egui::pos2(x, r.top() + 10.0), egui::pos2(x + n as f32 * one, r.bottom() - 26.0)), 0.0, egui::Color32::BLACK);
+            }
+            at += n;
+        }
+        let g = p.layout_no_wrap(b.text.clone(), egui::FontId::monospace(14.0), egui::Color32::BLACK);
+        let size = (14.0 * (r.width() - 12.0) / g.size().x).min(14.0);
+        p.text(egui::pos2(r.center().x, r.bottom() - 13.0), egui::Align2::CENTER_CENTER, &b.text, egui::FontId::monospace(size), egui::Color32::BLACK);
+        ui.add_space(8.0);
+        if ui.button("Save as picture").clicked() {
+            cx.save = Some(("Barcode.png".into(), b.png(6)));
+        }
+        if self.0 == bars::Kind::Ean {
+            ui.weak("To sell goods in shops, the number has to be bought from GS1. For your own use, any will do.");
         }
     }
 }

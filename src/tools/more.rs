@@ -1,5 +1,6 @@
 use super::*;
 use crate::logic::{chance, dates, more::{self, Change}, show};
+use crate::logic::habits::{self, Habit};
 use chrono::NaiveDate;
 use std::f32::consts::TAU;
 
@@ -472,5 +473,87 @@ impl Tool for Moon {
             }
         }
         ui.weak("Worked out from the average month of the moon, so a day can be off by one. South of the equator the picture is the other way round.");
+    }
+}
+
+/// What is typed, how many weeks back, and which habit is about to be removed.
+#[derive(Default)]
+pub struct Habits(String, i64, Option<usize>);
+impl Tool for Habits {
+    fn show(&mut self, ui: &mut Ui, cx: &mut Cx) {
+        let today = dates::today();
+        let mut all: Vec<Habit> = cx.get("habits").and_then(|t| serde_json::from_str(t).ok()).unwrap_or_default();
+        ui.horizontal(|ui| {
+            let e = ui.add(egui::TextEdit::singleline(&mut self.0).hint_text("Read, walk, drink water").desired_width((ui.available_width() - 64.0).min(320.0))).named("New habit");
+            let enter = e.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            if (ui.button("Add").clicked() || enter) && !self.0.trim().is_empty() {
+                all.push(Habit { name: self.0.trim().chars().take(60).collect(), days: Default::default() });
+                self.0.clear();
+            }
+        });
+        ui.add_space(6.0);
+        let week = habits::week(today - chrono::Duration::days(self.1 * 7));
+        ui.horizontal(|ui| {
+            if ui.button("<").on_hover_text("The week before").named("The week before").clicked() {
+                self.1 += 1;
+            }
+            if ui.add_enabled(self.1 > 0, egui::Button::new(">")).named("The next week").clicked() {
+                self.1 -= 1;
+            }
+            ui.label(match self.1 {
+                0 => "This week".into(),
+                1 => "Last week".into(),
+                _ => format!("Week of {}", dates::long(week[0])),
+            });
+        });
+        let mut gone = None;
+        let side = ((ui.available_width().min(420.0) - 6.0 * 6.0) / 7.0).min(44.0);
+        for (i, h) in all.iter_mut().enumerate() {
+            ui.add_space(10.0);
+            ui.horizontal(|ui| {
+                ui.add(egui::Label::new(RichText::new(&h.name).size(16.0)).truncate());
+            });
+            let (now, best) = (h.row(today), h.best());
+            ui.weak(format!("{now} in a row, longest {best}, {} in all", h.days.len()));
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 6.0;
+                for d in week {
+                    let on = h.days.contains(&d);
+                    let name = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"][chrono::Datelike::weekday(&d).num_days_from_monday() as usize];
+                    let mut t = RichText::new(name);
+                    if d == today {
+                        t = t.strong().underline();
+                    }
+                    let b = egui::Button::selectable(on, t).min_size(vec2(side, 36.0));
+                    // Nobody has done anything tomorrow yet.
+                    let r = ui.add_enabled(d <= today, b);
+                    r.widget_info(|| egui::WidgetInfo::selected(egui::Role::CheckBox, d <= today, on, format!("{}, {}", h.name, dates::long(d))));
+                    if r.clicked() {
+                        h.flip(d);
+                    }
+                }
+            });
+            ui.horizontal(|ui| {
+                if self.2 == Some(i) {
+                    ui.label("Remove it with all its days?");
+                    if ui.button("Remove").clicked() {
+                        gone = Some(i);
+                    }
+                    if ui.button("Keep").clicked() {
+                        self.2 = None;
+                    }
+                } else if ui.small_button("Remove…").clicked() {
+                    self.2 = Some(i);
+                }
+            });
+        }
+        if let Some(i) = gone {
+            all.remove(i);
+            self.2 = None;
+        }
+        if all.is_empty() {
+            ui.weak("Add what you want to do every day. It stays on this device.");
+        }
+        cx.set("habits", serde_json::to_string(&all).unwrap_or_default());
     }
 }

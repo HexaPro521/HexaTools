@@ -116,6 +116,7 @@ tools! {
     "lorem", "Filler text", "Text without meaning for a layout", "lorem ipsum placeholder", "Text", text::Lorem;
     "morse", "Morse code", "Both ways", "sos dots dashes", "Text", text::Morse;
     "qr", "Make a QR code", "For a link, a text, a network or a person", "barcode wifi link share", "Codes", codes::Make;
+    "barcode", "Make a barcode", "For goods, or for any short text", "ean upc isbn code 128 label shop", "Codes", codes::Barcode;
     "readqr", "Read a QR code", "From a picture", "scan barcode decode", "Codes", codes::Read;
     "password", "Passwords", "Made by chance, only on this device", "secure random generator", "Codes", codes::Passwords;
     "encode", "Encode and decode", "Base64, web addresses, HTML, hexadecimal", "base64 url percent html hex escape", "Codes", codes::Encode;
@@ -142,6 +143,7 @@ tools! {
     "fuel", "Cost of a trip", "Fuel and what each one pays", "car petrol gas travel", "Everyday", home::Fuel;
     "bmi", "Body mass index", "From height and weight", "bmi health", "Everyday", home::Bmi;
     "shopping", "Shopping list", "Tick off what is in the basket", "shopping list groceries to do", "Everyday", more::Shopping;
+    "habits", "Habits", "Tick off each day what you want to do", "habit streak routine daily tracker goals", "Everyday", more::Habits;
     "reaction", "Reaction test", "How fast you press when it turns green", "reflex speed game milliseconds", "Everyday", more::Reaction;
     "typing", "Typing test", "Words a minute", "typing speed keyboard wpm", "Everyday", more::Typing;
     "score", "Scoreboard", "Points for up to eight", "game count points", "Everyday", home::Score;

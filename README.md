@@ -12,11 +12,11 @@ Nothing is sent anywhere: everything is worked out on the device, without intern
 - **Time**: stopwatch, several timers with a bell, focus timer, world clock, days between dates, date calculator, age, Unix time, countdown to a day, moon.
 - **Text**: word counter, upper and lower case, sorting and tidying lines, find and replace with patterns, filler text, Morse,
   comparing two texts, tables for Markdown, how often each letter stands there.
-- **Codes**: makes and reads QR codes, passwords, Base64 and others, checksums, JSON, UUIDs.
+- **Codes**: makes and reads QR codes, makes barcodes, passwords, Base64 and others, checksums, JSON, UUIDs.
 - **Pictures and colours**: changes size and kind of a picture, colours in all notations, contrast, colours of a picture, screen test.
 - **Chance**: dice, coin, random numbers, pick from a list, a wheel to spin, teams.
 - **Sound**: metronome, tone, noise to sleep with.
-- **Everyday**: compares prices, kitchen measures, recipes for more people, cost of a trip, body mass index, scoreboard, shopping list, reaction test, typing test,
+- **Everyday**: compares prices, kitchen measures, recipes for more people, cost of a trip, body mass index, scoreboard, shopping list, habits, reaction test, typing test,
   counters, ruler.
 - **Files** (Windows and Linux only): renames many files, finds doubles, shows what takes up space.
 

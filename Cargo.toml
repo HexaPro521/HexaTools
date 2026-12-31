@@ -1,13 +1,13 @@
 [package]
 name = "hexatools"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 license = "0BSD"
 description = "HexaTools - many small helpers in one app"
 
 [dependencies]
 hexa-ui = { path = "vendor/hexa-ui" }
-chrono = { version = "0.4", default-features = false, features = ["clock", "wasmbind"] }
+chrono = { version = "0.4", default-features = false, features = ["serde", "clock", "wasmbind"] }
 chrono-tz = "0.10"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "gif", "ico"] }
 md-5 = "0.11"

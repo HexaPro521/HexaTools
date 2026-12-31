@@ -9,6 +9,8 @@ pub mod dates;
 pub mod files;
 pub mod more;
 pub mod picture;
+pub mod bars;
+pub mod habits;
 pub mod qr;
 pub mod text;
 pub mod units;

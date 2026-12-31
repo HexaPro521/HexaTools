@@ -14,7 +14,7 @@ Write what it works out in `logic/` with a test, its screen as a `Tool`, and one
 the table by itself, wide and at 390 x 844, and fails if something has no name or sticks out.
 
 ## Rules
-- Nothing goes to the internet, and nothing a user types is stored, except the counters, clocks, favourites, the ruler, the shopping list and the days of the countdown.
+- Nothing goes to the internet, and nothing a user types is stored, except the counters, clocks, favourites, the ruler, the shopping list, the habits and the days of the countdown.
 - Chance for passwords comes only from `getrandom`.
 - Tools never delete: `Find doubles` moves to the recycle bin after a question, compares again first, and always leaves one.
   `Rename` can be undone and never writes over a file.

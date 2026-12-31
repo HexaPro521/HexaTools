@@ -181,3 +181,40 @@ fn lists_stay_and_the_wheel_stops() {
     h.get_by_label("Copy");
     shot(&mut h, "wheel-done");
 }
+
+#[test]
+fn habits_are_ticked_off() {
+    let mut h = window(vec2(390.0, 844.0));
+    h.state_mut().go("habits");
+    h.run_ok();
+    let f = h.get_by_role(R::TextInput);
+    f.focus();
+    f.type_text("Read");
+    h.run_ok();
+    h.get_by_label("Add").click();
+    h.run_ok();
+    let day = |back: i64| format!("Read, {}", hexatools::logic::dates::long(hexatools::logic::dates::today() - chrono::Duration::days(back)));
+    h.get_by_label(&day(0)).click();
+    h.run_ok();
+    h.get_by_label("1 in a row, longest 1, 1 in all");
+    // A week earlier, and back.
+    h.get_by_label("The week before").click();
+    h.run_ok();
+    h.get_by_label("Last week");
+    h.get_by_label(&day(7)).click();
+    h.run_ok();
+    h.get_by_label("1 in a row, longest 1, 2 in all");
+    h.get_by_label("The next week").click();
+    h.run_ok();
+    shot(&mut h, "habits");
+    h.state_mut().go("barcode");
+    h.run_ok();
+    shot(&mut h, "barcode");
+    h.state_mut().go("habits");
+    h.run_ok();
+    h.get_by_label("Remove…").click();
+    h.run_ok();
+    h.get_by_label("Remove").click();
+    h.run_ok();
+    assert!(h.query_by_label(&day(0)).is_none());
+}
