@@ -146,3 +146,38 @@ fn names_find_tools() {
     assert_eq!(ids.len(), tools::ALL.len());
     assert!(tools::ALL.iter().all(|e| tools::groups().any(|g| g == e.group)));
 }
+
+#[test]
+fn lists_stay_and_the_wheel_stops() {
+    let mut h = window(vec2(390.0, 844.0));
+    h.state_mut().go("shopping");
+    h.run_ok();
+    let f = h.get_by_role(R::TextInput);
+    f.focus();
+    f.type_text("Milk, bread");
+    h.run_ok();
+    h.get_by_label("Add").click();
+    h.run_ok();
+    h.get_by_label("Milk").click();
+    h.run_ok();
+    shot(&mut h, "list");
+    h.state_mut().go("fraction");
+    h.run_ok();
+    h.state_mut().go("shopping");
+    h.run_ok();
+    h.get_by_label("bread");
+    h.get_by_label("Remove what is ticked").click();
+    h.run_ok();
+    assert!(h.query_by_label("Milk").is_none() && h.query_by_label("bread").is_some());
+
+    h.state_mut().go("wheel");
+    h.run_steps(2);
+    h.get_by_label("Spin").click();
+    h.run_steps(6);
+    assert!(h.query_by_label("Copy").is_none());
+    shot(&mut h, "wheel-turning");
+    // More than four seconds of pictures.
+    h.run_steps(300);
+    h.get_by_label("Copy");
+    shot(&mut h, "wheel-done");
+}

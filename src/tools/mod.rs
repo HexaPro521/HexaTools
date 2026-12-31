@@ -6,6 +6,7 @@ mod colour;
 #[cfg(not(target_arch = "wasm32"))]
 mod computer;
 mod home;
+mod more;
 mod numbers;
 mod pictures;
 mod sound;
@@ -92,6 +93,9 @@ tools! {
     "loan", "Loan", "What a loan costs in a month and in all", "mortgage credit interest bank money", "Numbers", numbers::Loan;
     "savings", "Savings", "What becomes of money with interest", "compound interest bank money growth", "Numbers", numbers::Savings;
     "bases", "Number systems", "Decimal, binary, hexadecimal, Roman", "binary hex octal base roman numerals", "Numbers", numbers::Bases;
+    "fraction", "Fractions", "Adds, takes away, multiplies and divides them", "fraction half third school maths", "Numbers", more::Fractions;
+    "shapes", "Shapes", "Area, volume and angles", "triangle circle rectangle box ball cylinder cone geometry school", "Numbers", more::Shapes;
+    "grades", "Average of grades", "Also when some count more", "grade average mean school marks weight", "Numbers", more::Grades;
     "stopwatch", "Stopwatch", "With rounds", "lap time sport", "Time", time::Stopwatch;
     "timer", "Timers", "Several at once, with a bell", "alarm countdown egg kitchen", "Time", time::Timers;
     "focus", "Focus timer", "Work and breaks in turn", "pomodoro study break", "Time", time::Focus;
@@ -100,10 +104,15 @@ tools! {
     "adddays", "Date calculator", "A date plus or minus some days", "add days weeks months deadline", "Time", time::AddDays;
     "age", "Age and birthdays", "How old, and how long until the next one", "birthday born", "Time", time::Age;
     "unix", "Unix time", "Seconds since 1970 as a date", "timestamp epoch", "Time", time::Unix;
+    "days", "Countdown to a day", "How long until a holiday or a birthday", "countdown event days left christmas", "Time", more::Countdown;
+    "moon", "Moon", "How it looks, and the next full moon", "moon phase full new night sky", "Time", more::Moon;
     "count", "Word counter", "Words, letters, reading time", "characters sentences text length", "Text", text::Counter;
     "case", "Upper and lower case", "Nine ways to write the letters", "capital camel snake title", "Text", text::Cases;
     "lines", "Lines", "Sort, shuffle, number and tidy lines", "list duplicates order alphabetical", "Text", text::Lines;
     "find", "Find and replace", "Also with patterns", "regex search pattern regular expression", "Text", text::Find;
+    "compare", "Compare two texts", "Line by line, with the differences marked", "diff difference changes", "Text", more::Compare;
+    "table", "Table for Markdown", "From a spreadsheet or CSV", "csv markdown table excel convert", "Text", more::Table;
+    "letters", "Letters of a text", "How often each one stands there", "frequency letter count alphabet cipher", "Text", more::Letters;
     "lorem", "Filler text", "Text without meaning for a layout", "lorem ipsum placeholder", "Text", text::Lorem;
     "morse", "Morse code", "Both ways", "sos dots dashes", "Text", text::Morse;
     "qr", "Make a QR code", "For a link, a text, a network or a person", "barcode wifi link share", "Codes", codes::Make;
@@ -122,6 +131,7 @@ tools! {
     "coin", "Coin", "Heads or tails", "flip toss decide", "Chance", chance::Coin;
     "number", "Random numbers", "Between two others, also without doubles", "lottery draw", "Chance", chance::Numbers;
     "pick", "Pick from a list", "Chance decides", "winner raffle choose name wheel", "Chance", chance::Pick;
+    "wheel", "Wheel of chance", "Spin it, and it picks one", "spin wheel fortune decide raffle", "Chance", more::Wheel;
     "teams", "Teams", "Shares names out fairly", "groups split players", "Chance", chance::Teams;
     "metronome", "Metronome", "Also by tapping", "beat tempo bpm music", "Sound", sound::Metronome;
     "tone", "Tone", "Any pitch, to tune by or to test speakers", "frequency hertz tuner note sine", "Sound", sound::Tone;
@@ -131,6 +141,9 @@ tools! {
     "recipe", "Recipe for more people", "Changes every amount in it", "cooking scale servings", "Everyday", home::Recipe;
     "fuel", "Cost of a trip", "Fuel and what each one pays", "car petrol gas travel", "Everyday", home::Fuel;
     "bmi", "Body mass index", "From height and weight", "bmi health", "Everyday", home::Bmi;
+    "shopping", "Shopping list", "Tick off what is in the basket", "shopping list groceries to do", "Everyday", more::Shopping;
+    "reaction", "Reaction test", "How fast you press when it turns green", "reflex speed game milliseconds", "Everyday", more::Reaction;
+    "typing", "Typing test", "Words a minute", "typing speed keyboard wpm", "Everyday", more::Typing;
     "score", "Scoreboard", "Points for up to eight", "game count points", "Everyday", home::Score;
     "tally", "Counters", "Counts whatever you like", "click tally people", "Everyday", home::Tally;
     "ruler", "Ruler", "Measures on the screen", "length centimetre inch measure", "Everyday", home::Ruler;

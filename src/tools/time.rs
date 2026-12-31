@@ -4,7 +4,7 @@ use crate::sound;
 use chrono::{Datelike, NaiveDate};
 
 /// A date that can be typed or chosen in a small calendar.
-fn date(ui: &mut Ui, label: &str, d: &mut NaiveDate) {
+pub(super) fn date(ui: &mut Ui, label: &str, d: &mut NaiveDate) {
     ui.horizontal(|ui| {
         side(ui, 90.0, label.into());
         let (mut y, mut m, mut day) = (d.year(), d.month(), d.day());

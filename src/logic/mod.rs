@@ -7,6 +7,7 @@ pub mod colour;
 pub mod dates;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod files;
+pub mod more;
 pub mod picture;
 pub mod qr;
 pub mod text;
